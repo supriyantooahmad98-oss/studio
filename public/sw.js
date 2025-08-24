@@ -1,87 +1,78 @@
-// Choose a cache name
-const CACHE_NAME = 'cinec-aviation-stores-cache-v1';
-// List the files to precache
-const PRECACHE_ASSETS = [
-    '/',
-    '/index.html',
-    '/checkout',
-    '/dashboard',
-    '/inventory',
-    '/reports',
-    '/users',
-    // Add other assets like CSS, JS, images if needed
-    // The build process will generate hashed assets, so this is a basic setup
-    // For a real-world scenario, you'd integrate this with the build process
-    // to get the exact filenames.
+// Define a cache name
+const CACHE_NAME = 'cinec-stores-cache-v1';
+// List all the files to be cached
+const urlsToCache = [
+  '/',
+  '/dashboard',
+  '/inventory',
+  '/checkout',
+  '/reports',
+  '/users',
+  '/manifest.json',
+  '/favicon.ico',
+  // Add other important assets here
+  // The build process should ideally automate this list
 ];
 
-
-// When the service worker is installed, open a new cache and add all files to it
-self.addEventListener('install', event => {
-  event.waitUntil((async () => {
-    const cache = await caches.open(CACHE_NAME);
-    // Setting {cache: 'reload'} in the new request will ensure that the response
-    // isn't fulfilled from the browser's HTTP cache; i.e., it will be from the network.
-    await cache.addAll(PRECACHE_ASSETS.map(url => new Request(url, { cache: 'reload' })));
-  })());
-  // Force the waiting service worker to become the active service worker.
-  self.skipWaiting();
+// Install the service worker and cache all the files
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => {
+        console.log('Opened cache');
+        return cache.addAll(urlsToCache);
+      })
+  );
 });
 
-// When the service worker is activated, remove any old caches
-self.addEventListener('activate', event => {
-    event.waitUntil(
-        caches.keys().then(cacheNames => {
-            return Promise.all(
-                cacheNames.map(cacheName => {
-                    if (cacheName !== CACHE_NAME) {
-                        return caches.delete(cacheName);
-                    }
-                })
-            );
-        })
-    );
-    // Tell the active service worker to take control of the page immediately.
-    self.clients.claim();
-});
-
-
-// When the browser fetches a URL, the service worker intercepts the request
-self.addEventListener('fetch', event => {
-    // Only handle GET requests
-    if (event.request.method !== 'GET') {
-        return;
-    }
-    
-    event.respondWith((async () => {
-      const cache = await caches.open(CACHE_NAME);
-
-      // Try to get the response from the cache
-      const cachedResponse = await cache.match(event.request);
-      if (cachedResponse) {
-        // If we found a match in the cache, return it
-        return cachedResponse;
-      }
-
-      // If we didn't find a match, try to fetch it from the network
-      try {
-        const networkResponse = await fetch(event.request);
-        // If the fetch is successful, clone the response and store it in the cache
-        if (networkResponse.ok) {
-            const responseToCache = networkResponse.clone();
-            await cache.put(event.request, responseToCache);
+// Fetch event: either serve from cache or fetch from network
+self.addEventListener('fetch', (event) => {
+  event.respondWith(
+    caches.match(event.request)
+      .then((response) => {
+        // Cache hit - return response
+        if (response) {
+          return response;
         }
-        return networkResponse;
-      } catch (error) {
-        // If the fetch fails (e.g., user is offline), you could return a fallback page
-        console.error('Fetch failed; returning offline page instead.', error);
-        // For now, we just let the browser's default offline error show.
-        // A more advanced implementation could return a custom offline page:
-        // return caches.match('/offline.html');
-        return new Response('You are offline. Some content may not be available.', {
-            status: 408,
-            headers: { 'Content-Type': 'text/plain' },
-        });
-      }
-    })());
+
+        // Not in cache - fetch from network, then cache it
+        return fetch(event.request).then(
+          (response) => {
+            // Check if we received a valid response
+            if (!response || response.status !== 200 || response.type !== 'basic') {
+              return response;
+            }
+
+            // IMPORTANT: Clone the response. A response is a stream
+            // and because we want the browser to consume the response
+            // as well as the cache consuming the response, we need
+            // to clone it so we have two streams.
+            const responseToCache = response.clone();
+
+            caches.open(CACHE_NAME)
+              .then((cache) => {
+                cache.put(event.request, responseToCache);
+              });
+
+            return response;
+          }
+        );
+      })
+  );
+});
+
+// Activate event: remove old caches
+self.addEventListener('activate', (event) => {
+  const cacheWhitelist = [CACHE_NAME];
+  event.waitUntil(
+    caches.keys().then((cacheNames) => {
+      return Promise.all(
+        cacheNames.map((cacheName) => {
+          if (cacheWhitelist.indexOf(cacheName) === -1) {
+            return caches.delete(cacheName);
+          }
+        })
+      );
+    })
+  );
 });
