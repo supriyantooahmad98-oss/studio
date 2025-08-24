@@ -5,8 +5,8 @@ import AppSidebar from '@/components/layout/app-sidebar';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'WorkshopWise',
-  description: 'An intelligent inventory management system for workshops.',
+  title: 'CINEC Aviation Stores',
+  description: 'An intelligent inventory management system for aviation stores.',
 };
 
 export default function RootLayout({

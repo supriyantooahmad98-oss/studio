@@ -68,7 +68,7 @@ export default function AppSidebar() {
             <Wrench className="h-6 w-6" />
           </div>
           <h1 className="hidden text-2xl font-bold text-primary font-headline lg:block">
-            WorkshopWise
+            CINEC Aviation Stores
           </h1>
         </div>
         <nav className="flex flex-1 flex-col gap-2">
