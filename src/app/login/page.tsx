@@ -88,7 +88,7 @@ export default function LoginPage() {
               />
             </div>
              <p className="text-xs text-muted-foreground text-center">
-                Use `storekeeper1@cinec.edu` or `storekeeper2@cinec.edu` with any password.
+                Use `admin@example.com` or `storekeeper@example.com` with any password.
               </p>
           </CardContent>
           <CardFooter>

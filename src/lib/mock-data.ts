@@ -71,8 +71,8 @@ export const students: Student[] = [
 ];
 
 export const storeKeepers: AppUser[] = [
-    { id: 'keeper-01', email: 'storekeeper1@cinec.edu', role: 'storekeeper' },
-    { id: 'keeper-02', email: 'storekeeper2@cinec.edu', role: 'admin' },
+    { id: 'keeper-01', email: 'storekeeper@example.com', role: 'storekeeper' },
+    { id: 'keeper-02', email: 'admin@example.com', role: 'admin' },
 ];
 
 export const checkoutLogs: CheckoutLog[] = [
