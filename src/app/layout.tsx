@@ -3,10 +3,12 @@ import './globals.css';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
 import AppSidebar from '@/components/layout/app-sidebar';
+import PwaLoader from '@/components/layout/pwa-loader';
 
 export const metadata: Metadata = {
   title: 'CINEC Aviation Stores',
   description: 'An intelligent inventory management system for aviation stores.',
+  manifest: '/manifest.json',
 };
 
 export default function RootLayout({
@@ -38,6 +40,7 @@ export default function RootLayout({
             </div>
           </main>
         </div>
+        <PwaLoader />
       </body>
     </html>
   );
