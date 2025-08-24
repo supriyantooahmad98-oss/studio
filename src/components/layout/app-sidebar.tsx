@@ -66,19 +66,14 @@ export default function AppSidebar() {
         <div className="flex items-center gap-2 px-1 py-2 lg:px-2">
           <Link href="/" className="flex items-center gap-2">
             <Image
-              src="https://firebasestudio.googleapis.com/v0/client-provided-images/user/e913a8b4-0b73-455b-8048-9bf8247c3e55.png"
-              alt="CINEC Campus Logo"
-              width={160}
-              height={40}
-              className="hidden lg:block"
-            />
-            <Image
               src="https://firebasestudio.googleapis.com/v0/client-provided-images/user/32681504-2f22-4a7a-8555-d3d63d6b046a.png"
               alt="CINEC Campus Logo"
               width={40}
               height={40}
-              className="block lg:hidden"
             />
+             <span className="hidden font-bold text-primary lg:block">
+              CINEC Aviation Stores
+            </span>
           </Link>
         </div>
         <nav className="flex flex-1 flex-col gap-2">

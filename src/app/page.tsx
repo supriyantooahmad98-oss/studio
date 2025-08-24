@@ -8,6 +8,7 @@ import AppHeader from '@/components/layout/app-header';
 import SummaryCard from '@/components/dashboard/summary-card';
 import { LowStockAlerts } from '@/components/dashboard/low-stock-alert-card';
 import { inventoryItems, students, checkoutLogs } from '@/lib/mock-data';
+import { ScanAndGo } from '@/components/dashboard/scan-and-go';
 
 export default function DashboardPage() {
   const lowStockItems = inventoryItems.filter(
@@ -25,28 +26,41 @@ export default function DashboardPage() {
         title="Dashboard"
         description="A quick overview of your workshop's inventory."
       />
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <SummaryCard
-          title="Total Items"
-          value={totalItems.toString()}
-          icon={Package}
-        />
-        <SummaryCard
-          title="Total Students"
-          value={totalStudents.toString()}
-          icon={Users}
-        />
-        <SummaryCard
-          title="Needs Restock"
-          value={itemsNeedingRestock.toString()}
-          icon={AlertTriangle}
-          variant={itemsNeedingRestock > 0 ? 'destructive' : 'default'}
-        />
-        <SummaryCard
-          title="Total Checkouts"
-          value={totalCheckouts.toString()}
-          icon={ClipboardList}
-        />
+      <div className="grid gap-8 md:grid-cols-2">
+        <div className="space-y-4">
+           <h2 className="text-2xl font-bold font-headline text-primary">
+            Quick Actions
+          </h2>
+          <ScanAndGo />
+        </div>
+        <div>
+           <h2 className="text-2xl font-bold font-headline text-primary mb-4">
+            Statistics
+          </h2>
+          <div className="grid gap-4 md:grid-cols-2">
+            <SummaryCard
+              title="Total Items"
+              value={totalItems.toString()}
+              icon={Package}
+            />
+            <SummaryCard
+              title="Total Students"
+              value={totalStudents.toString()}
+              icon={Users}
+            />
+            <SummaryCard
+              title="Needs Restock"
+              value={itemsNeedingRestock.toString()}
+              icon={AlertTriangle}
+              variant={itemsNeedingRestock > 0 ? 'destructive' : 'default'}
+            />
+            <SummaryCard
+              title="Total Checkouts"
+              value={totalCheckouts.toString()}
+              icon={ClipboardList}
+            />
+          </div>
+        </div>
       </div>
 
       <div className="mt-8">
