@@ -21,8 +21,8 @@ import { LogIn } from 'lucide-react';
 import { storeKeepers } from '@/lib/mock-data';
 
 export default function LoginPage() {
-  const [email, setEmail] = useState('admin@example.com');
-  const [password, setPassword] = useState('pass@123');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const { login } = useAuth();
   const router = useRouter();
@@ -86,7 +86,7 @@ export default function LoginPage() {
               />
             </div>
              <p className="text-xs text-muted-foreground text-center">
-                Default credentials are provided. You can also use `storekeeper@example.com`.
+                Use `admin@example.com` and `pass@123` to log in.
               </p>
           </CardContent>
           <CardFooter>
