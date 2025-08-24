@@ -1,11 +1,13 @@
+'use client';
 import { BarChart3 } from 'lucide-react';
 import AppHeader from '@/components/layout/app-header';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent } from '@/components/ui/card';
 import { InventoryReportTable } from '@/components/reports/inventory-report-table';
 import { StudentReportTable } from '@/components/reports/student-report-table';
+import withAuth from '@/components/auth/with-auth';
 
-export default function ReportsPage() {
+function ReportsPage() {
   return (
     <div>
       <AppHeader
@@ -38,3 +40,5 @@ export default function ReportsPage() {
     </div>
   );
 }
+
+export default withAuth(ReportsPage);

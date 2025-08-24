@@ -1,8 +1,10 @@
+'use client';
 import { ShoppingCart } from 'lucide-react';
 import AppHeader from '@/components/layout/app-header';
 import CheckoutForm from '@/components/checkout/checkout-form';
+import withAuth from '@/components/auth/with-auth';
 
-export default function CheckoutPage() {
+function CheckoutPage() {
   return (
     <div>
       <AppHeader
@@ -14,3 +16,5 @@ export default function CheckoutPage() {
     </div>
   );
 }
+
+export default withAuth(CheckoutPage);

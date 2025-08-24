@@ -1,13 +1,14 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import {
   LayoutDashboard,
   Package,
   ShoppingCart,
   BarChart3,
   type LucideIcon,
+  LogOut,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
@@ -17,9 +18,11 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import Image from 'next/image';
+import { useAuth } from '@/context/auth-context';
+import { Button } from '../ui/button';
 
 const navItems = [
-  { href: '/', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/inventory', label: 'Inventory', icon: Package },
   { href: '/checkout', label: 'Checkout', icon: ShoppingCart },
   { href: '/reports', label: 'Reports', icon: BarChart3 },
@@ -60,18 +63,26 @@ function NavLink({
 }
 
 export default function AppSidebar() {
+  const { user, logout } = useAuth();
+  const router = useRouter();
+
+  const handleLogout = async () => {
+    await logout();
+    router.push('/login');
+  };
+
   return (
     <TooltipProvider delayDuration={0}>
       <aside className="sticky top-0 flex h-screen w-16 flex-col items-center gap-4 border-r bg-card p-2 transition-[width] duration-300 lg:w-60 lg:items-stretch">
         <div className="flex items-center gap-2 px-1 py-2 lg:px-2">
-          <Link href="/" className="flex items-center gap-2">
+          <Link href="/dashboard" className="flex items-center gap-2">
             <Image
-              src="https://firebasestudio.googleapis.com/v0/client-provided-images/user/32681504-2f22-4a7a-8555-d3d63d6b046a.png"
+              src="https://firebasestudio.googleapis.com/v0/client-provided-images/user/e913a8b4-0b73-455b-8048-9bf8247c3e55.png"
               alt="CINEC Campus Logo"
               width={40}
               height={40}
             />
-             <span className="hidden font-bold text-primary lg:block">
+            <span className="hidden font-bold text-primary lg:block">
               CINEC Aviation Stores
             </span>
           </Link>
@@ -81,6 +92,16 @@ export default function AppSidebar() {
             <NavLink key={item.href} {...item} />
           ))}
         </nav>
+        <div className="flex flex-col gap-2">
+           <div className="hidden lg:block p-2 border-t">
+              <p className="text-sm font-medium text-primary truncate">{user?.email}</p>
+              <p className="text-xs text-muted-foreground">Store Keeper</p>
+           </div>
+           <Button onClick={handleLogout} variant="ghost" className="w-full justify-center lg:justify-start">
+              <LogOut className="h-6 w-6 shrink-0 lg:mr-3" />
+              <span className="hidden lg:block">Logout</span>
+           </Button>
+        </div>
       </aside>
     </TooltipProvider>
   );

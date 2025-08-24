@@ -1,4 +1,4 @@
-import type { InventoryItem, Student, CheckoutLog } from '@/types';
+import type { InventoryItem, Student, CheckoutLog, StoreKeeper } from '@/types';
 
 export const inventoryItems: InventoryItem[] = [
   {
@@ -70,11 +70,16 @@ export const students: Student[] = [
   { id: 'stud-04', name: 'Diana Prince', qrCode: 'student-diana-04' },
 ];
 
+export const storeKeepers: StoreKeeper[] = [
+    { id: 'keeper-01', email: 'storekeeper1@cinec.edu' },
+    { id: 'keeper-02', email: 'storekeeper2@cinec.edu' },
+];
+
 export const checkoutLogs: CheckoutLog[] = [
-  { id: 'log-001', studentId: 'stud-01', itemId: 'item-001', quantity: 1, date: '2023-10-26T10:15:00Z' },
-  { id: 'log-002', studentId: 'stud-02', itemId: 'item-005', quantity: 10, date: '2023-10-26T10:20:00Z' },
-  { id: 'log-003', studentId: 'stud-01', itemId: 'item-004', quantity: 1, date: '2023-10-25T11:00:00Z' },
-  { id: 'log-004', studentId: 'stud-03', itemId: 'item-002', quantity: 1, date: '2023-10-24T15:00:00Z' },
-  { id: 'log-005', studentId: 'stud-04', itemId: 'item-003', quantity: 1, date: '2023-10-23T13:00:00Z' },
-  { id: 'log-006', studentId: 'stud-02', itemId: 'item-001', quantity: 2, date: '2023-10-22T16:00:00Z' },
+  { id: 'log-001', studentId: 'stud-01', itemId: 'item-001', quantity: 1, date: '2023-10-26T10:15:00Z', storeKeeperId: 'keeper-01' },
+  { id: 'log-002', studentId: 'stud-02', itemId: 'item-005', quantity: 10, date: '2023-10-26T10:20:00Z', storeKeeperId: 'keeper-01' },
+  { id: 'log-003', studentId: 'stud-01', itemId: 'item-004', quantity: 1, date: '2023-10-25T11:00:00Z', storeKeeperId: 'keeper-01' },
+  { id: 'log-004', studentId: 'stud-03', itemId: 'item-002', quantity: 1, date: '2023-10-24T15:00:00Z', storeKeeperId: 'keeper-02' },
+  { id: 'log-005', studentId: 'stud-04', itemId: 'item-003', quantity: 1, date: '2023-10-23T13:00:00Z', storeKeeperId: 'keeper-02' },
+  { id: 'log-006', studentId: 'stud-02', itemId: 'item-001', quantity: 2, date: '2023-10-22T16:00:00Z', storeKeeperId: 'keeper-01' },
 ];

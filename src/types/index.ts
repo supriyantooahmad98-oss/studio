@@ -17,10 +17,16 @@ export interface Student {
   qrCode: string;
 }
 
+export interface StoreKeeper {
+  id: string;
+  email: string;
+}
+
 export interface CheckoutLog {
   id: string;
   studentId: string;
   itemId: string;
   quantity: number;
   date: string;
+  storeKeeperId: string;
 }

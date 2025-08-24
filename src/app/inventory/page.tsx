@@ -1,10 +1,13 @@
+'use client';
+
 import { Package } from 'lucide-react';
 import AppHeader from '@/components/layout/app-header';
 import InventoryTable from '@/components/inventory/inventory-table';
 import { AddItemDialog } from '@/components/inventory/add-item-dialog';
 import { inventoryItems } from '@/lib/mock-data';
+import withAuth from '@/components/auth/with-auth';
 
-export default function InventoryPage() {
+function InventoryPage() {
   return (
     <div>
       <AppHeader
@@ -19,3 +22,5 @@ export default function InventoryPage() {
     </div>
   );
 }
+
+export default withAuth(InventoryPage);

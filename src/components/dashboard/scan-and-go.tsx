@@ -9,6 +9,7 @@ import { inventoryItems, students } from '@/lib/mock-data';
 import type { InventoryItem, Student } from '@/types';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
+import { useAuth } from '@/context/auth-context';
 
 
 export function ScanAndGo() {
@@ -17,6 +18,7 @@ export function ScanAndGo() {
     const [item, setItem] = React.useState<InventoryItem | null>(null);
     const [error, setError] = React.useState<string | null>(null);
     const router = useRouter();
+    const { user } = useAuth();
 
     const { toast } = useToast();
 
@@ -45,6 +47,13 @@ export function ScanAndGo() {
             }
             setItem(foundItem);
             // Instant checkout
+             console.log({
+                studentId: student?.id,
+                itemId: foundItem.id,
+                quantity: 1,
+                storeKeeperId: user?.uid,
+                date: new Date().toISOString()
+            })
              toast({
                 title: "Checkout Complete!",
                 description: `1 x ${foundItem.name} checked out to ${student.name}.`,

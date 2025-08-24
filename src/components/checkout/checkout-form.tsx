@@ -12,6 +12,7 @@ import type { InventoryItem, Student } from '@/types';
 import { cn } from '@/lib/utils';
 import { Separator } from '../ui/separator';
 import { useToast } from '@/hooks/use-toast';
+import { useAuth } from '@/context/auth-context';
 
 export default function CheckoutForm() {
   const [studentId, setStudentId] = React.useState('');
@@ -22,6 +23,7 @@ export default function CheckoutForm() {
   const [step, setStep] = React.useState(1);
 
   const { toast } = useToast();
+  const { user } = useAuth();
 
   const handleStudentScan = () => {
     const foundStudent = students.find(s => s.qrCode === studentId || s.id === studentId);
@@ -55,6 +57,14 @@ export default function CheckoutForm() {
   
   const completeCheckout = () => {
     setStep(2);
+    // Here you would typically update your database
+    console.log({
+        studentId: student?.id,
+        itemId: item?.id,
+        quantity,
+        storeKeeperId: user?.uid,
+        date: new Date().toISOString()
+    })
     toast({
         title: "Checkout Complete!",
         description: `${quantity} x ${item?.name} checked out to ${student?.name}.`,
@@ -140,7 +150,7 @@ export default function CheckoutForm() {
                             <p className="font-bold">{item.name}</p>
                             <p className="text-sm text-muted-foreground">In stock: {item.quantity} {item.quantityType}</p>
                         </div>
-                        <Button variant="link" size="sm" className="p-0 h-auto self-start" onClick={() => { setItem(null); setItemId(''); }}>Change</Button>
+                        <Button variant="link" size="sm" className="h-auto self-start p-0" onClick={() => { setItem(null); setItemId(''); }}>Change</Button>
                     </div>
                     <Separator className="my-4" />
                     <div className="flex items-center justify-between">
