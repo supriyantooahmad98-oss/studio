@@ -22,7 +22,7 @@ import { storeKeepers } from '@/lib/mock-data';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('password');
+  const [password, setPassword] = useState('pass@123');
   const [isLoading, setIsLoading] = useState(false);
   const { login } = useAuth();
   const router = useRouter();
@@ -32,9 +32,7 @@ export default function LoginPage() {
     e.preventDefault();
     setIsLoading(true);
     try {
-      // For mock users, we can use a default password or even an empty one since we are creating them on the fly
-      const pass = storeKeepers.some(k => k.email === email) ? 'password' : password;
-      await login(email, pass);
+      await login(email, password);
       router.push('/dashboard');
     } catch (error: any) {
       toast({
@@ -88,7 +86,7 @@ export default function LoginPage() {
               />
             </div>
              <p className="text-xs text-muted-foreground text-center">
-                Use `admin@example.com` or `storekeeper@example.com` with any password.
+                Use `admin@example.com` or `storekeeper@example.com` with password `pass@123`.
               </p>
           </CardContent>
           <CardFooter>

@@ -34,29 +34,31 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   const login = async (email: string, pass: string) => {
     const isMockUser = storeKeepers.some(keeper => keeper.email === email);
+    const mockPassword = 'pass@123';
+    
     if (isMockUser) {
       try {
-        // Try to sign in. If it fails, the user likely doesn't exist, so create it.
+        // For mock users, always attempt to sign in with the specified password.
         return await signInWithEmailAndPassword(auth, email, pass);
       } catch (error: any) {
-        if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password') {
-          // For this demo, we'll create the user if they don't exist, or sign them in if the password is "wrong"
-          // In a real app, you would not want to do this.
+        // If the user doesn't exist, create them with the mock password.
+        if (error.code === 'auth/user-not-found') {
           try {
-            // Use a default password for mock users for this demo
-            const userCredential = await createUserWithEmailAndPassword(auth, email, 'password');
-            return userCredential;
+            return await createUserWithEmailAndPassword(auth, email, mockPassword);
           } catch(createError: any) {
-            // If creating the user fails (e.g., already exists), try signing in again.
-             if (createError.code === 'auth/email-already-in-use') {
-                return signInWithEmailAndPassword(auth, email, 'password');
-             }
-             throw createError;
+            // If creation fails because the user already exists (race condition), sign in again.
+            if (createError.code === 'auth/email-already-in-use') {
+               return signInWithEmailAndPassword(auth, email, mockPassword);
+            }
+            throw createError;
           }
         }
+        // If sign-in fails for a reason other than user-not-found, re-throw the error.
+        // This includes incorrect password for existing mock users.
         throw error;
       }
     }
+    // For non-mock users, proceed with standard authentication.
     return signInWithEmailAndPassword(auth, email, pass);
   };
 
