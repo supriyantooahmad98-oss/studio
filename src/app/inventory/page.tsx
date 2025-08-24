@@ -5,7 +5,6 @@ import AppHeader from '@/components/layout/app-header';
 import InventoryTable from '@/components/inventory/inventory-table';
 import { AddItemDialog } from '@/components/inventory/add-item-dialog';
 import { inventoryItems } from '@/lib/mock-data';
-import withAuth from '@/components/auth/with-auth';
 
 function InventoryPage() {
   return (
@@ -23,4 +22,4 @@ function InventoryPage() {
   );
 }
 
-export default withAuth(InventoryPage);
+export default InventoryPage;

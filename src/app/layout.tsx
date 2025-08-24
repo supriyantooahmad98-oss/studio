@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
-import { AuthProvider } from '@/context/auth-context';
+import AppSidebar from '@/components/layout/app-sidebar';
 
 export const metadata: Metadata = {
   title: 'CINEC Aviation Stores',
@@ -29,10 +29,15 @@ export default function RootLayout({
         />
       </head>
       <body className={cn('min-h-screen bg-background font-body antialiased')}>
-        <AuthProvider>
-          {children}
-          <Toaster />
-        </AuthProvider>
+        <div className="relative flex min-h-dvh">
+          <AppSidebar />
+          <main className="flex-1 overflow-y-auto">
+            <div className="p-6 lg:p-8">
+              {children}
+              <Toaster />
+            </div>
+          </main>
+        </div>
       </body>
     </html>
   );

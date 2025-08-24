@@ -5,7 +5,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent } from '@/components/ui/card';
 import { InventoryReportTable } from '@/components/reports/inventory-report-table';
 import { StudentReportTable } from '@/components/reports/student-report-table';
-import withAuth from '@/components/auth/with-auth';
 
 function ReportsPage() {
   return (
@@ -41,4 +40,4 @@ function ReportsPage() {
   );
 }
 
-export default withAuth(ReportsPage);
+export default ReportsPage;

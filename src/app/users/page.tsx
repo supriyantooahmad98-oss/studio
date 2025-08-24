@@ -2,7 +2,6 @@
 import { Users } from 'lucide-react';
 import AppHeader from '@/components/layout/app-header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import withAuth from '@/components/auth/with-auth';
 import { storeKeepers } from '@/lib/mock-data';
 import {
   Table,
@@ -101,4 +100,4 @@ function UsersPage() {
   );
 }
 
-export default withAuth(UsersPage, ['admin']);
+export default UsersPage;

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import {
   LayoutDashboard,
   Package,
@@ -19,16 +19,14 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import Image from 'next/image';
-import { useAuth } from '@/context/auth-context';
 import { Button } from '../ui/button';
-import { storeKeepers } from '@/lib/mock-data';
 
 const navItems = [
-  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, roles: ['admin', 'storekeeper'] },
-  { href: '/inventory', label: 'Inventory', icon: Package, roles: ['admin', 'storekeeper'] },
-  { href: '/checkout', label: 'Checkout', icon: ShoppingCart, roles: ['admin', 'storekeeper'] },
-  { href: '/reports', label: 'Reports', icon: BarChart3, roles: ['admin', 'storekeeper'] },
-  { href: '/users', label: 'Users', icon: Users, roles: ['admin'] },
+  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/inventory', label: 'Inventory', icon: Package },
+  { href: '/checkout', label: 'Checkout', icon: ShoppingCart },
+  { href: '/reports', label: 'Reports', icon: BarChart3 },
+  { href: '/users', label: 'Users', icon: Users },
 ];
 
 function NavLink({
@@ -41,7 +39,7 @@ function NavLink({
   label: string;
 }) {
   const pathname = usePathname();
-  const isActive = pathname === href;
+  const isActive = pathname.startsWith(href) && (href !== '/dashboard' || pathname === href);
 
   return (
     <Tooltip>
@@ -66,18 +64,7 @@ function NavLink({
 }
 
 export default function AppSidebar() {
-  const { user, logout } = useAuth();
-  const router = useRouter();
-
-  const handleLogout = async () => {
-    await logout();
-    router.push('/login');
-  };
   
-  const currentUser = storeKeepers.find(keeper => keeper.email === user?.email);
-  const userRole = currentUser?.role || 'storekeeper';
-
-
   return (
     <TooltipProvider delayDuration={0}>
       <aside className="sticky top-0 flex h-screen w-16 flex-col items-center gap-4 border-r bg-card p-2 transition-[width] duration-300 lg:w-60 lg:items-stretch">
@@ -95,20 +82,10 @@ export default function AppSidebar() {
           </Link>
         </div>
         <nav className="flex flex-1 flex-col gap-2">
-          {navItems.filter(item => item.roles.includes(userRole)).map((item) => (
+          {navItems.map((item) => (
             <NavLink key={item.href} {...item} />
           ))}
         </nav>
-        <div className="flex flex-col gap-2">
-           <div className="hidden lg:block p-2 border-t">
-              <p className="text-sm font-medium text-primary truncate">{user?.email}</p>
-              <p className="text-xs text-muted-foreground capitalize">{userRole}</p>
-           </div>
-           <Button onClick={handleLogout} variant="ghost" className="w-full justify-center lg:justify-start">
-              <LogOut className="h-6 w-6 shrink-0 lg:mr-3" />
-              <span className="hidden lg:block">Logout</span>
-           </Button>
-        </div>
       </aside>
     </TooltipProvider>
   );

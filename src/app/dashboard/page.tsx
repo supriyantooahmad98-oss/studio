@@ -11,7 +11,6 @@ import SummaryCard from '@/components/dashboard/summary-card';
 import { LowStockAlerts } from '@/components/dashboard/low-stock-alert-card';
 import { inventoryItems, students, checkoutLogs } from '@/lib/mock-data';
 import { ScanAndGo } from '@/components/dashboard/scan-and-go';
-import withAuth from '@/components/auth/with-auth';
 
 function DashboardPage() {
   const lowStockItems = inventoryItems.filter(
@@ -90,4 +89,4 @@ function DashboardPage() {
   );
 }
 
-export default withAuth(DashboardPage);
+export default DashboardPage;
