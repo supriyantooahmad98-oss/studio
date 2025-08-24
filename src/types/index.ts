@@ -17,9 +17,10 @@ export interface Student {
   qrCode: string;
 }
 
-export interface StoreKeeper {
+export interface AppUser {
   id: string;
   email: string;
+  role: 'admin' | 'storekeeper';
 }
 
 export interface CheckoutLog {

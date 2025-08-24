@@ -1,4 +1,4 @@
-import type { InventoryItem, Student, CheckoutLog, StoreKeeper } from '@/types';
+import type { InventoryItem, Student, CheckoutLog, AppUser } from '@/types';
 
 export const inventoryItems: InventoryItem[] = [
   {
@@ -70,9 +70,9 @@ export const students: Student[] = [
   { id: 'stud-04', name: 'Diana Prince', qrCode: 'student-diana-04' },
 ];
 
-export const storeKeepers: StoreKeeper[] = [
-    { id: 'keeper-01', email: 'storekeeper1@cinec.edu' },
-    { id: 'keeper-02', email: 'storekeeper2@cinec.edu' },
+export const storeKeepers: AppUser[] = [
+    { id: 'keeper-01', email: 'storekeeper1@cinec.edu', role: 'storekeeper' },
+    { id: 'keeper-02', email: 'storekeeper2@cinec.edu', role: 'admin' },
 ];
 
 export const checkoutLogs: CheckoutLog[] = [

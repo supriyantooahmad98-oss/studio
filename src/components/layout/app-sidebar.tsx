@@ -7,6 +7,7 @@ import {
   Package,
   ShoppingCart,
   BarChart3,
+  Users,
   type LucideIcon,
   LogOut,
 } from 'lucide-react';
@@ -20,12 +21,14 @@ import {
 import Image from 'next/image';
 import { useAuth } from '@/context/auth-context';
 import { Button } from '../ui/button';
+import { storeKeepers } from '@/lib/mock-data';
 
 const navItems = [
-  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/inventory', label: 'Inventory', icon: Package },
-  { href: '/checkout', label: 'Checkout', icon: ShoppingCart },
-  { href: '/reports', label: 'Reports', icon: BarChart3 },
+  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, roles: ['admin', 'storekeeper'] },
+  { href: '/inventory', label: 'Inventory', icon: Package, roles: ['admin', 'storekeeper'] },
+  { href: '/checkout', label: 'Checkout', icon: ShoppingCart, roles: ['admin', 'storekeeper'] },
+  { href: '/reports', label: 'Reports', icon: BarChart3, roles: ['admin', 'storekeeper'] },
+  { href: '/users', label: 'Users', icon: Users, roles: ['admin'] },
 ];
 
 function NavLink({
@@ -70,6 +73,10 @@ export default function AppSidebar() {
     await logout();
     router.push('/login');
   };
+  
+  const currentUser = storeKeepers.find(keeper => keeper.email === user?.email);
+  const userRole = currentUser?.role || 'storekeeper';
+
 
   return (
     <TooltipProvider delayDuration={0}>
@@ -88,14 +95,14 @@ export default function AppSidebar() {
           </Link>
         </div>
         <nav className="flex flex-1 flex-col gap-2">
-          {navItems.map((item) => (
+          {navItems.filter(item => item.roles.includes(userRole)).map((item) => (
             <NavLink key={item.href} {...item} />
           ))}
         </nav>
         <div className="flex flex-col gap-2">
            <div className="hidden lg:block p-2 border-t">
               <p className="text-sm font-medium text-primary truncate">{user?.email}</p>
-              <p className="text-xs text-muted-foreground">Store Keeper</p>
+              <p className="text-xs text-muted-foreground capitalize">{userRole}</p>
            </div>
            <Button onClick={handleLogout} variant="ghost" className="w-full justify-center lg:justify-start">
               <LogOut className="h-6 w-6 shrink-0 lg:mr-3" />

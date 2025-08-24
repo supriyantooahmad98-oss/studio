@@ -5,19 +5,31 @@ import React, { ComponentType, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/auth-context';
 import AppSidebar from '@/components/layout/app-sidebar';
+import { storeKeepers } from '@/lib/mock-data';
 
-const withAuth = <P extends object>(WrappedComponent: ComponentType<P>) => {
+const withAuth = <P extends object>(WrappedComponent: ComponentType<P>, allowedRoles?: string[]) => {
   const AuthComponent = (props: P) => {
     const { user, loading } = useAuth();
     const router = useRouter();
 
-    useEffect(() => {
-      if (!loading && !user) {
-        router.replace('/login');
-      }
-    }, [user, loading, router]);
+    const currentUser = storeKeepers.find(keeper => keeper.email === user?.email);
+    const userRole = currentUser?.role;
 
-    if (loading || !user) {
+    useEffect(() => {
+      if (loading) return;
+      
+      if (!user) {
+        router.replace('/login');
+        return;
+      }
+      
+      if (allowedRoles && userRole && !allowedRoles.includes(userRole)) {
+        router.replace('/dashboard');
+      }
+
+    }, [user, loading, router, userRole, allowedRoles]);
+
+    if (loading || !user || (allowedRoles && !allowedRoles.includes(userRole!))) {
       return (
         <div className="flex h-screen items-center justify-center">
           <div className="text-lg">Loading...</div>
