@@ -18,10 +18,11 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { LogIn } from 'lucide-react';
+import { storeKeepers } from '@/lib/mock-data';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [password, setPassword] = useState('password');
   const [isLoading, setIsLoading] = useState(false);
   const { login } = useAuth();
   const router = useRouter();
@@ -31,7 +32,9 @@ export default function LoginPage() {
     e.preventDefault();
     setIsLoading(true);
     try {
-      await login(email, password);
+      // For mock users, we can use a default password or even an empty one since we are creating them on the fly
+      const pass = storeKeepers.some(k => k.email === email) ? 'password' : password;
+      await login(email, pass);
       router.push('/dashboard');
     } catch (error: any) {
       toast({
@@ -84,6 +87,9 @@ export default function LoginPage() {
                 disabled={isLoading}
               />
             </div>
+             <p className="text-xs text-muted-foreground text-center">
+                Use `storekeeper1@cinec.edu` or `storekeeper2@cinec.edu` with any password.
+              </p>
           </CardContent>
           <CardFooter>
             <Button type="submit" className="w-full" disabled={isLoading}>
